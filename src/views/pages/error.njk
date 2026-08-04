@@ -1,0 +1,11 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Error {{ status }}{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-l">{{ status }}</h1>
+  <p class="govuk-body">{{ message }}</p>
+  <p class="govuk-body">
+    <a href="/expenses" class="govuk-link">Back to all expenses</a>
+  </p>
+{% endblock %}

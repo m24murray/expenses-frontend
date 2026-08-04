@@ -1,0 +1,32 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Expense {{ expense.id }}{% endblock %}
+
+{% block content %}
+  <a href="/expenses" class="govuk-back-link">Back to all expenses</a>
+
+  <h1 class="govuk-heading-l">Expense Details</h1>
+
+  <dl class="govuk-summary-list">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">ID</dt>
+      <dd class="govuk-summary-list__value">{{ expense.id }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Date</dt>
+      <dd class="govuk-summary-list__value">{{ expense.date }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Description</dt>
+      <dd class="govuk-summary-list__value">{{ expense.description }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">User</dt>
+      <dd class="govuk-summary-list__value">{{ expense.user }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Amount</dt>
+      <dd class="govuk-summary-list__value">&pound;{{ expense.amount.toFixed(2) }}</dd>
+    </div>
+  </dl>
+{% endblock %}

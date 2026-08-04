@@ -1,0 +1,19 @@
+{% extends "layouts/base.njk" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">Expense Tracker</h1>
+
+  <p class="govuk-body-l">
+    Use this service to view and manage submitted expenses.
+  </p>
+
+  {{ govukButton({
+    text: "View expenses",
+    href: "/expenses",
+    isStartButton: true
+  }) }}
+{% endblock %}
