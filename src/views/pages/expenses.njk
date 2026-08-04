@@ -5,6 +5,10 @@
 {% block content %}
   <h1 class="govuk-heading-l">All Expenses</h1>
 
+  <a href="/expenses/new" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+    Add new expense
+  </a>
+
   {% if expenses.length > 0 %}
     <table class="govuk-table">
       <thead class="govuk-table__head">
@@ -13,6 +17,7 @@
           <th scope="col" class="govuk-table__header">Description</th>
           <th scope="col" class="govuk-table__header">User</th>
           <th scope="col" class="govuk-table__header">Amount</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
@@ -26,6 +31,9 @@
             </td>
             <td class="govuk-table__cell">{{ expense.user }}</td>
             <td class="govuk-table__cell">&pound;{{ expense.amount.toFixed(2) }}</td>
+            <td class="govuk-table__cell">
+              <a href="/expenses/{{ expense.id }}/edit" class="govuk-link">Edit</a>
+            </td>
           </tr>
         {% endfor %}
       </tbody>

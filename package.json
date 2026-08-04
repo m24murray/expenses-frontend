@@ -1,25 +1,30 @@
 {
-  "name": "expenses-frontend",
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Starter project for the Expenses Frontend exercises",
-  "main": "./dist/index.js",
-  "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js"
-  },
-  "dependencies": {
-    "dotenv": "^17.2.1",
-    "express": "^4.21.0",
-    "govuk-frontend": "^6.4.0",
-    "nunjucks": "^3.2.4"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.0",
-    "@types/node": "^24.0.0",
-    "@types/nunjucks": "^3.2.6",
-    "tsx": "^4.0.0",
-    "typescript": "^5.0.0"
-  }
+	"name": "expenses-frontend",
+	"version": "1.0.0",
+	"type": "module",
+	"description": "Starter project for the Expenses Frontend exercises",
+	"main": "./dist/index.js",
+	"scripts": {
+		"dev": "tsx watch src/index.ts",
+		"build": "tsc",
+		"start": "node dist/index.js",
+		"format": "biome format --write .",
+		"lint": "biome lint --write .",
+		"check": "biome check --write .",
+		"ci:check": "biome ci ."
+	},
+	"dependencies": {
+		"dotenv": "^17.2.1",
+		"express": "^4.21.0",
+		"govuk-frontend": "^6.4.0",
+		"nunjucks": "^3.2.4"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.7",
+		"@types/express": "^5.0.0",
+		"@types/node": "^24.0.0",
+		"@types/nunjucks": "^3.2.6",
+		"tsx": "^4.0.0",
+		"typescript": "^5.0.0"
+	}
 }
