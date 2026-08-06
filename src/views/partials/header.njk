@@ -1,7 +1,15 @@
 {% from "govuk/components/header/macro.njk" import govukHeader %}
 
+{% set navigationItems = [] %}
+{% if isAuthenticated %}
+  {% set navigationItems = [{ href: "/logout", text: "Sign out" }] %}
+{% else %}
+  {% set navigationItems = [{ href: "/login", text: "Sign in" }] %}
+{% endif %}
+
 {{ govukHeader({
   homepageUrl: "/",
   serviceName: "Expense Tracker",
-  serviceUrl: "/"
+  serviceUrl: "/",
+  navigation: navigationItems
 }) }}
