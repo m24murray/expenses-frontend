@@ -1,7 +1,7 @@
 # Expenses Frontend — Starter Project
 
 This is the starter project for **Exercises 9–11** of the frontend development module.
-
+testing
 ## What's Included
 
 - `src/services/expenseService.ts` — In-memory CRUD service with hardcoded expense data
