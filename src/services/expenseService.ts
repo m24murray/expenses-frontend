@@ -3,7 +3,7 @@ export interface Expense {
 	date: string;
 	description: string;
 	user: string;
-	amount: number;
+	amount: string;
 }
 
 export class ExpenseService {
@@ -13,21 +13,21 @@ export class ExpenseService {
 			date: "2026-01-15",
 			description: "Lunch with client",
 			user: "Alice",
-			amount: 25.5,
+			amount: "25.5",
 		},
 		{
 			id: 2,
 			date: "2026-01-20",
 			description: "Train ticket to London",
 			user: "Bob",
-			amount: 85.0,
+			amount: "85.0",
 		},
 		{
 			id: 3,
 			date: "2026-02-03",
 			description: "Office supplies",
 			user: "Alice",
-			amount: 42.99,
+			amount: "42.99",
 		},
 	];
 

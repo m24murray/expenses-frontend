@@ -1,12 +1,14 @@
 import type { Request, Response } from "express";
-import type { ExpenseService } from "../services/expenseService.js";
+import * as expenseApiService from "../services/expenseApiService.js";
 
 export class ExpenseController {
-	constructor(private expenseService: ExpenseService) {}
-
 	async getAll(req: Request, res: Response): Promise<void> {
-		const expenses = await this.expenseService.getAll();
-		res.render("pages/expenses.njk", { expenses });
+		try {
+			const expenses = await expenseApiService.getAllExpenses();
+			res.render("pages/expenses.njk", { expenses });
+		} catch (error) {
+			this.renderApiError(res, error);
+		}
 	}
 
 	async getById(req: Request, res: Response): Promise<void> {
@@ -19,16 +21,12 @@ export class ExpenseController {
 			return;
 		}
 
-		const expense = await this.expenseService.getById(id);
-		if (!expense) {
-			res.status(404).render("pages/error.njk", {
-				status: 404,
-				message: "Expense not found",
-			});
-			return;
+		try {
+			const expense = await expenseApiService.getExpenseById(id);
+			res.render("pages/expense-detail.njk", { expense });
+		} catch (error) {
+			this.renderApiError(res, error);
 		}
-
-		res.render("pages/expense-detail.njk", { expense });
 	}
 
 	async showCreateForm(req: Request, res: Response): Promise<void> {
@@ -45,27 +43,21 @@ export class ExpenseController {
 			return;
 		}
 
-		const expense = await this.expenseService.getById(id);
-		if (!expense) {
-			res.status(404).render("pages/error.njk", {
-				status: 404,
-				message: "Expense not found",
-			});
-			return;
+		try {
+			const expense = await expenseApiService.getExpenseById(id);
+			res.render("pages/expense-form.njk", { expense });
+		} catch (error) {
+			this.renderApiError(res, error);
 		}
-
-		res.render("pages/expense-form.njk", { expense });
 	}
 
 	async create(req: Request, res: Response): Promise<void> {
-		const { date, description, user, amount } = req.body;
-		await this.expenseService.create({
-			date,
-			description,
-			user,
-			amount: Number.parseFloat(amount),
-		});
-		res.redirect("/expenses");
+		try {
+			await expenseApiService.createExpense(req.body);
+			res.redirect("/expenses");
+		} catch (error) {
+			this.renderApiError(res, error);
+		}
 	}
 
 	async update(req: Request, res: Response): Promise<void> {
@@ -78,23 +70,12 @@ export class ExpenseController {
 			return;
 		}
 
-		const { date, description, user, amount } = req.body;
-		const updated = await this.expenseService.update(id, {
-			date,
-			description,
-			user,
-			amount: Number.parseFloat(amount),
-		});
-
-		if (!updated) {
-			res.status(404).render("pages/error.njk", {
-				status: 404,
-				message: "Expense not found",
-			});
-			return;
+		try {
+			await expenseApiService.updateExpense(id, req.body);
+			res.redirect(`/expenses/${id}`);
+		} catch (error) {
+			this.renderApiError(res, error);
 		}
-
-		res.redirect(`/expenses/${id}`);
 	}
 
 	async delete(req: Request, res: Response): Promise<void> {
@@ -107,15 +88,36 @@ export class ExpenseController {
 			return;
 		}
 
-		const deleted = await this.expenseService.delete(id);
-		if (!deleted) {
-			res.status(404).render("pages/error.njk", {
-				status: 404,
-				message: "Expense not found",
-			});
-			return;
+		try {
+			await expenseApiService.deleteExpense(id);
+			res.redirect("/expenses");
+		} catch (error) {
+			this.renderApiError(res, error);
+		}
+	}
+
+	private renderApiError(res: Response, error: unknown): void {
+		if (error instanceof Error) {
+			if (error.message.toLowerCase().includes("not found")) {
+				res.status(404).render("pages/error.njk", {
+					status: 404,
+					message: error.message,
+				});
+				return;
+			}
+
+			if (error.message.toLowerCase().includes("server error")) {
+				res.status(500).render("pages/error.njk", {
+					status: 500,
+					message: error.message,
+				});
+				return;
+			}
 		}
 
-		res.redirect("/expenses");
+		res.status(500).render("pages/error.njk", {
+			status: 500,
+			message: "Unexpected error",
+		});
 	}
 }

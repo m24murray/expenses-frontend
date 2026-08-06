@@ -1,10 +1,8 @@
 import { Router } from "express";
 import { ExpenseController } from "../controllers/expenseController.js";
-import { ExpenseService } from "../services/expenseService.js";
 
 const router = Router();
-const service = new ExpenseService();
-const controller = new ExpenseController(service);
+const controller = new ExpenseController();
 
 router.get("/", (_req, res) => {
 	res.render("pages/index.njk");
