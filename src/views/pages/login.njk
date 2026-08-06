@@ -1,0 +1,55 @@
+{% extends "layouts/base.njk" %}
+
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/password-input/macro.njk" import govukPasswordInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Sign in</h1>
+
+      {% if errorMessage %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: errorMessage,
+              href: "#username"
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <form method="post" action="/login" novalidate>
+        {{ govukInput({
+          label: {
+            text: "Username or email",
+            classes: "govuk-label--m"
+          },
+          id: "username",
+          name: "username",
+          value: formValues.username,
+          autocomplete: "username"
+        }) }}
+
+        {{ govukPasswordInput({
+          label: {
+            text: "Password",
+            classes: "govuk-label--m"
+          },
+          id: "password",
+          name: "password",
+          autocomplete: "current-password"
+        }) }}
+
+        {{ govukButton({
+          text: "Sign in"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
