@@ -25,3 +25,5 @@ pnpm-debug.log*
 # IDE/editor
 .vscode/
 .idea/
+
+code_reviews/
