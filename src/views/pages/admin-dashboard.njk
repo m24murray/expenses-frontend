@@ -1,0 +1,70 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-l">Admin dashboard</h1>
+
+  <p class="govuk-body">This is demo admin data for presentation purposes.</p>
+
+  <dl class="govuk-summary-list govuk-!-margin-bottom-7">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Environment</dt>
+      <dd class="govuk-summary-list__value">{{ summary.environment }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Pending approvals</dt>
+      <dd class="govuk-summary-list__value">{{ summary.pendingApprovals }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Total users</dt>
+      <dd class="govuk-summary-list__value">{{ summary.totalUsers }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Feature flags</dt>
+      <dd class="govuk-summary-list__value">{{ summary.featureFlags | join(", ") }}</dd>
+    </div>
+  </dl>
+
+  <h2 class="govuk-heading-m">System alerts</h2>
+  {% if summary.alerts.length > 0 %}
+    <ul class="govuk-list govuk-list--bullet">
+      {% for alert in summary.alerts %}
+        <li>
+          <strong>{{ alert.severity | upper }}</strong>: {{ alert.title }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="govuk-body">No alerds.</p>
+  {% endif %}
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-6">Recent activity</h2>
+  {% if summary.recentActivity.length > 0 %}
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Time</th>
+          <th scope="col" class="govuk-table__header">User</th>
+          <th scope="col" class="govuk-table__header">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for activity in summary.recentActivity %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">{{ activity.time }}</td>
+            <td class="govuk-table__cell">{{ activity.user }}</td>
+            <td class="govuk-table__cell">{{ activity.action }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="govuk-body">No recent activity.</p>
+    {{ govukButton({
+    text: "View expenses",
+    href: "/expense",
+    isStartButton: true
+    }) }}
+  {% endif %}
+{% endblock %}

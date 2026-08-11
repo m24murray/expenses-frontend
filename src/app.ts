@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import express from "express";
 import nunjucks from "nunjucks";
 import expenseRouter from "./routes/expenseRouter";
+import adminRouter from "./routes/adminRouter";
 
 const app = express();
 
@@ -69,5 +70,6 @@ app.use(
 app.use(express.urlencoded({ extended: true }));
 
 app.use(expenseRouter);
+app.use(adminRouter);
 
 export default app;
